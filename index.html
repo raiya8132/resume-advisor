@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>履歴書・職務経歴書 作成ツール（アドバイザー用）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.76.0/build/stlite.css" />
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.76.0/build/stlite.js";
+mount(
+  {
+    requirements: ["python-docx", "Pillow"],
+    entrypoint: "app.py",
+    idbfsMountpoints: ["/mnt"],
+    files: {
+      "app.py": { url: "./app.py" },
+      "resume_core.py": { url: "./resume_core.py" },
+      "rirekisho_template.docx": { url: "./rirekisho_template.docx" },
+      "shokumu_template.docx": { url: "./shokumu_template.docx" }
+    }
+  },
+  document.getElementById("root")
+);
+</script>
+</body>
+</html>
